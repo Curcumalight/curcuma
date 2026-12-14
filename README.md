@@ -23,7 +23,7 @@ Curcuma est livré prémappé : tu branches ton contrôleur et il est prêt à j
 | Mac Apple (M1, M2…), expérimental | [Curcuma-Mac-Apple.dmg](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-Mac-Apple.dmg) |
 | Mac Intel, expérimental | [Curcuma-Mac-Intel.dmg](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-Mac-Intel.dmg) |
 
-**X-TOUCH COMPACT** : charge une fois [Curcuma-X-TOUCH-Compact-Reglage.bin](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-X-TOUCH-Compact-Reglage.bin) dans l'appareil avec X-TOUCH Editor, le logiciel gratuit de Behringer (voir le mode d'emploi).
+**X-TOUCH COMPACT** : charge une fois [X-TOUCH-Compact-Reglage-pour-X-TOUCH-Editor.bin](https://github.com/curcumalight/curcuma/releases/latest/download/X-TOUCH-Compact-Reglage-pour-X-TOUCH-Editor.bin) dans l'appareil avec X-TOUCH Editor, le logiciel gratuit de Behringer (voir le mode d'emploi).
 
 [Mode d'emploi (PDF)](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-Guide.pdf) ·
 [Conditions d'utilisation](https://curcumalight.github.io/curcuma/conditions.html) ·
