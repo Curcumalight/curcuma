@@ -31,7 +31,13 @@ Curcuma est livré prémappé : tu branches ton contrôleur et il est prêt à j
 
 **Applications non signées.** Au premier lancement :
 - **Windows** affiche « Windows a protégé votre ordinateur ». Clique sur *Informations complémentaires*, puis sur *Exécuter quand même*.
-- **Mac** : fais un clic droit sur l'application, puis *Ouvrir*. Sur les macOS récents, passe plutôt par *Réglages Système → Confidentialité et sécurité → Ouvrir quand même*.
+- **Mac** : ouvre le .dmg et glisse Curcuma dans *Applications* (ne la lance pas depuis le .dmg). Ouvre l'app *Terminal* (le plus simple : ⌘ + Espace, tape *Terminal*, Entrée ; ou Applications → Utilitaires), colle cette ligne puis Entrée :
+
+  ```
+  xattr -cr /Applications/Curcuma.app
+  ```
+
+  Lance ensuite Curcuma. Sur macOS 14 et avant, le clic droit sur l'app puis *Ouvrir* marche aussi. Autre voie : essaie d'ouvrir l'app, puis *Réglages Système → Confidentialité et sécurité*, en bas *Ouvrir quand même* (le bouton n'apparaît qu'après cet essai). Sans cela, macOS récent (Sequoia, Tahoe) propose seulement de mettre l'application à la corbeille.
 
 ## Contact
 

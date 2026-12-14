@@ -82,7 +82,7 @@
           <div class="card is-note margin-bottom margin-medium text-size-small">
             <b>Application non signée.</b> Au premier lancement :<br>
             <b>Windows</b> : <i>Informations complémentaires</i>, puis <i>Exécuter quand même</i>.<br>
-            <b>Mac</b> : clic droit sur l'application, puis <i>Ouvrir</i> (macOS récent : <i>Réglages Système → Confidentialité et sécurité → Ouvrir quand même</i>).
+            <b>Mac</b> : glisse Curcuma dans <i>Applications</i>, puis colle cette ligne dans l'app <i>Terminal</i> (pour l'ouvrir : ⌘ + Espace, tape <i>Terminal</i>, Entrée), puis Entrée :<code>xattr -cr /Applications/Curcuma.app</code>. Lance ensuite Curcuma (macOS 14 et avant : clic droit sur l'app, <i>Ouvrir</i> ; autre voie : essaie d'ouvrir l'app, puis <i>Réglages Système → Confidentialité et sécurité</i>, en bas <i>Ouvrir quand même</i> ; le bouton n'apparaît qu'après cet essai). Sans cela, macOS récent (Sequoia, Tahoe) propose seulement de mettre l'application à la corbeille.
           </div>
 
           <div class="card is-note margin-bottom margin-medium text-size-small">
