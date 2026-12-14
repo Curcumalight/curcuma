@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curcuma – MIDI controller for ETC Eos nomad</title>
+<meta name="description" content="Curcuma connects your MIDI controller (Behringer X-Touch Compact, Launch Control XL MK2) to ETC Eos and ETCnomad over OSC. Windows, plus an experimental Mac version.">
+<link rel="canonical" href="https://curcumalight.github.io/curcuma/en.html">
+<link rel="alternate" hreflang="fr" href="https://curcumalight.github.io/curcuma/">
+<link rel="alternate" hreflang="en" href="https://curcumalight.github.io/curcuma/en.html">
+<link rel="alternate" hreflang="x-default" href="https://curcumalight.github.io/curcuma/en.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Curcuma – MIDI controller for ETC Eos nomad">
+<meta property="og:description" content="Connect your MIDI controller to ETC Eos and ETCnomad.">
+<meta property="og:url" content="https://curcumalight.github.io/curcuma/en.html">
+<meta property="og:image" content="https://curcumalight.github.io/curcuma/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #0A0F1E; --panel: #111829; --line: #2B3956; --text: #E9EDF3; --muted: #8B96A6;
+    --amber: #F7B633; --orange: #DA8510; --radius: 12px;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55; }
+  a { color: var(--amber); }
+
+  /* Client-First : structure */
+  .padding-global { padding-left: 1rem; padding-right: 1rem; }
+  .padding-section-medium { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .container-small { max-width: 44rem; margin: 0 auto; }
+  .text-align-center { text-align: center; }
+  .text-color-muted { color: var(--muted); }
+  .text-size-small { font-size: .85rem; }
+  .margin-bottom.margin-small { margin-bottom: 1rem; }
+  .margin-bottom.margin-medium { margin-bottom: 2rem; }
+
+  /* Client-First : typographie */
+  .heading-style-h1 { font-size: 2.6rem; line-height: 1.1; margin: 0; letter-spacing: -.02em; }
+  .heading-style-h3 { font-size: 1.15rem; margin: 0 0 .75rem; }
+  .text-size-medium { font-size: 1.1rem; }
+  .text-brand { color: var(--amber); }
+
+  /* Composants */
+  .hero_eos { display: block; width: 9rem; height: auto; margin: 1.25rem auto 0; opacity: .9; }
+  .hero_brand { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+  .hero_icon { width: 88px; height: 88px; }
+  .download_list { display: grid; gap: .75rem; }
+  .button { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 1.1rem;
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--text);
+    text-decoration: none; font-weight: 600; }
+  .button:hover { border-color: var(--amber); }
+  .button.is-primary { background: var(--amber); border-color: var(--amber); color: #1b1300; }
+  .button_label { display: inline-flex; align-items: center; gap: .65rem; }
+  .os_icon { width: 1.25rem; height: 1.25rem; fill: currentColor; flex: none; }
+  .button_meta { font-weight: 400; font-size: .85rem; opacity: .75; }
+  .features_list { margin: 0; padding-left: 1.2rem; }
+  .features_list li { margin-bottom: .4rem; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
+  .card.is-note { border-left: 3px solid var(--orange); }
+  .note_os { margin: .6rem 0 0; }
+  .note_steps { margin: .35rem 0 0; padding-left: 1.3rem; }
+  .note_steps li { margin-bottom: .45rem; }
+  .note_cmd { display: block; margin-top: .35rem; padding: .5rem .7rem; background: var(--bg); border: 1px solid var(--line);
+    border-radius: 8px; color: var(--amber); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .85rem; overflow-x: auto; user-select: all; }
+  /* capture rognée : la barre de titre de la fenêtre (40 px en haut) est cachée, on garde les onglets et les boutons */
+  .shot { position: relative; aspect-ratio: 693 / 175; overflow: hidden; margin-top: .75rem; border-radius: 8px; }
+  .shot img { display: block; width: 100%; height: auto; margin-top: -5.772%; }
+  .shot_mark { position: absolute; border: 2px solid #fff; border-radius: 6px; box-shadow: 0 0 0 2px var(--bg); }
+  .shot_mark::after { content: attr(data-n); position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--amber); color: #1b1300; font: 700 12px/18px var(--sans); text-align: center; }
+  .card_text { margin: .35rem 0 0; }
+  .faq_item { margin-top: .9rem; }
+  .faq_item h3 { font-size: 1rem; margin: 0; }
+  .faq_item p { margin: .2rem 0 0; }
+  .lang_switch { display: flex; justify-content: flex-end; gap: .5rem; padding-top: 1rem; font-size: .9rem; }
+  .lang_btn { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .75rem; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--panel); color: var(--text); text-decoration: none; }
+  .lang_btn:hover, .lang_btn[aria-current] { border-color: var(--amber); }
+  .lang_btn[aria-current] { color: var(--amber); font-weight: 600; }
+  .lang_flag { width: 24px; height: 16px; border-radius: 2px; flex: none; }
+  .links_row { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; justify-content: center; }
+  .footer_component { border-top: 1px solid var(--line); }
+
+  @media (max-width: 30rem) { .heading-style-h1 { font-size: 2rem; } .button { flex-direction: column; align-items: flex-start; gap: .2rem; } }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+  <nav class="padding-global" aria-label="Language">
+    <div class="container-small lang_switch"><a class="lang_btn" href="./" lang="fr" hreflang="fr"><svg class="lang_flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>Français</a><span class="lang_btn" aria-current="page"><svg class="lang_flag" viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#C8102E" stroke-width="6"/></svg>English</span></div>
+  </nav>
+  <main class="main-wrapper">
+
+    <section class="section_hero">
+      <div class="padding-global padding-section-medium">
+        <div class="container-small text-align-center">
+          <div class="hero_brand margin-bottom margin-small">
+            <img class="hero_icon" src="icon.png" alt="">
+            <h1 class="heading-style-h1"><span class="text-brand">Curcuma</span></h1>
+          </div>
+          <p class="text-size-medium">Your MIDI controller becomes a control surface for <b>ETC Eos nomad</b>.</p>
+          <p class="text-color-muted">Novation Launch Control XL MK2<br>Behringer X-TOUCH COMPACT</p>
+          <img class="hero_eos" src="eos-logo.png" alt="ETC Eos" width="1795" height="489">
+        </div>
+      </div>
+    </section>
+
+    <section class="section_download">
+      <div class="padding-global">
+        <div class="container-small">
+          <div class="download_list margin-bottom margin-medium">
+            <!-- logos des systèmes : Apple vient de simple-icons (CC0), Windows est dessiné ici (quatre carrés) -->
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+              <symbol id="ic-windows" viewBox="0 0 24 24"><path d="M1.5 3.9 10.2 2.7v8.1H1.5zM11.4 2.5 22.5 1v9.8H11.4zM1.5 12.1h8.7v8.1L1.5 19zM11.4 12.1h11.1V23l-11.1-1.5z"/></symbol>
+              <symbol id="ic-apple" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+            </svg>
+            <!-- liens stables : toujours la dernière version publiée dans le dépôt public -->
+            <a class="button" data-os="windows" href="https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.1-Windows.exe">
+              <span class="button_label"><svg class="os_icon" aria-hidden="true"><use href="#ic-windows"/></svg>Windows 10 / 11</span><span class="button_meta">portable .exe, nothing to install</span></a>
+            <a class="button" data-os="mac" href="https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.1-Mac-Apple.dmg">
+              <span class="button_label"><svg class="os_icon" aria-hidden="true"><use href="#ic-apple"/></svg>Mac Apple (M1, M2…)</span><span class="button_meta">.dmg, experimental</span></a>
+            <a class="button" data-os="mac" href="https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.1-Mac-Intel.dmg">
+              <span class="button_label"><svg class="os_icon" aria-hidden="true"><use href="#ic-apple"/></svg>Mac Intel</span><span class="button_meta">.dmg, experimental</span></a>
+          </div>
+
+          <div class="card is-note margin-bottom margin-medium text-size-small">
+            <b>Unsigned application.</b> The first time you open it:
+            <p class="note_os"><b>Windows</b>:</p>
+            <ol class="note_steps">
+              <li>Click <i>More info</i>.</li>
+              <li>Then click <i>Run anyway</i>.</li>
+            </ol>
+            <p class="note_os"><b>Mac</b>:</p>
+            <ol class="note_steps">
+              <li>Drag Curcuma to <i>Applications</i>.</li>
+              <li>Open <i>Terminal</i> (⌘ + Space, type “Terminal”), paste this line, then press Return:
+                <code class="note_cmd">xattr -cr /Applications/Curcuma.app</code></li>
+              <li>Open Curcuma. If macOS still blocks it: <i>System Settings → Privacy &amp; Security → Open Anyway</i>.</li>
+            </ol>
+          </div>
+
+          <div class="card is-note margin-bottom margin-medium text-size-small">
+            <b>Preparing Eos</b> (Eos or ETCnomad 3.3, once per show file):
+            <ol class="note_steps">
+              <li>In Eos: <i>Setup → System Settings → Show Control → OSC</i>.</li>
+              <li>Enable <i>OSC RX</i> and <i>OSC TX</i>.</li>
+              <li>Set <i>OSC TCP Mode</i> to <i>Packet Length (v1.0)</i>.</li>
+            </ol>
+          </div>
+
+          <div class="card is-note margin-bottom margin-medium text-size-small">
+            <b>Preparing the X-TOUCH COMPACT</b> (only once):
+            <div class="shot" role="img" aria-label="X-TOUCH Editor: the Load (Presets on computer) and Dump A (To hardware) buttons are outlined">
+              <img src="x-touch-editor.png" alt="" width="693" height="475">
+              <span class="shot_mark" data-n="2" style="left:5.3%;top:54.3%;width:9.9%;height:17.1%"></span>
+              <span class="shot_mark" data-n="3" style="left:57%;top:54.3%;width:9.9%;height:17.1%"></span>
+            </div>
+            <ol class="note_steps">
+              <li>Download <a href="https://github.com/curcumalight/curcuma/releases/latest/download/X-TOUCH-Compact-Reglage-pour-X-TOUCH-Editor.bin">the settings file</a> (.bin), connect the X-TOUCH by USB and close Curcuma.</li>
+              <li>In <i>X-TOUCH Editor</i> (Behringer's free software): <i>Presets on computer → Load</i>, and choose this file.</li>
+              <li>Then <i>To hardware → Dump A</i>.</li>
+              <li>Close the editor.</li>
+            </ol>
+            <p class="note_os"><b>Launch Control XL MK2</b>: nothing to prepare.</p>
+          </div>
+
+          <div class="card margin-bottom margin-medium">
+            <h2 class="heading-style-h3">What Curcuma does</h2>
+            <ul class="features_list">
+              <li><b>Pre-mapped</b>: plug in your controller and it is ready to use. To change a control, just click it on the on-screen layout.</li>
+              <li><b>Fader pages synced</b> with Eos, motorized faders included.</li>
+              <li><b>Encoder Mode</b> (X-TOUCH COMPACT): a category button (Intensity, Focus, Color, Shutter, Image, Form) changes the category shown in Eos, and the first 4 encoders control its parameters.</li>
+              <li><b>Console controls</b>: Go and Stop, Bump, Stop and Load per fader, Level Wheel and Rate Wheel.</li>
+              <li><b>Profiles</b> to save and swap from one show to the next.</li>
+            </ul>
+          </div>
+
+          <div class="card margin-bottom margin-medium">
+            <h2 class="heading-style-h3">FAQ</h2>
+            <div class="faq_item"><h3>How do I use an X-Touch with Eos or ETCnomad?</h3>
+              <p>Curcuma is made for the Behringer X-TOUCH COMPACT (xtouch). Prepare Eos and the controller once, as shown above, then open Curcuma: a tutorial checks the connections.</p></div>
+            <div class="faq_item"><h3>Do I need to write OSC commands?</h3>
+              <p>No. Curcuma receives MIDI from the controller and talks to Eos over OSC for you.</p></div>
+            <div class="faq_item"><h3>Can Eos run on another computer?</h3>
+              <p>Yes, on the same network. Set its address in <i>Options → Advanced options → Eos IP address</i>.</p></div>
+          </div>
+
+          <div class="links_row margin-bottom margin-medium">
+            <a href="conditions.html#en">Terms of use</a>
+            <a href="https://github.com/curcumalight/curcuma/releases">All versions</a>
+            <a href="mailto:curcumalight@pm.me">Contact</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer_component">
+    <div class="padding-global">
+      <div class="container-small text-align-center text-color-muted text-size-small" style="padding:1.5rem 0">
+        © 2026 Cyrille Morin. All rights reserved.<br>
+        Curcuma is not affiliated with or endorsed by ETC, Behringer (Music Tribe), Novation (Focusrite) or iCON Pro Audio.
+      </div>
+    </div>
+  </footer>
+</div>
+<script>
+  // met en avant le bouton du système du visiteur (Mac : les deux, l'architecture n'est pas détectable de façon fiable)
+  (function () {
+    var p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    var os = /win/i.test(p) ? "windows" : /mac/i.test(p) ? "mac" : "";
+    if (!os) return;
+    document.querySelectorAll('.button[data-os="' + os + '"]').forEach(function (b) { b.classList.add("is-primary"); });
+  })();
+</script>
+</body>
+</html>

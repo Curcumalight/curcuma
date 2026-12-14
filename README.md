@@ -23,21 +23,29 @@ Curcuma est livré prémappé : tu branches ton contrôleur et il est prêt à j
 | Mac Apple (M1, M2…), expérimental | [Curcuma-0.6.1-Mac-Apple.dmg](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.1-Mac-Apple.dmg) |
 | Mac Intel, expérimental | [Curcuma-0.6.1-Mac-Intel.dmg](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.1-Mac-Intel.dmg) |
 
-**X-TOUCH COMPACT** : charge une fois [X-TOUCH-Compact-Reglage-pour-X-TOUCH-Editor.bin](https://github.com/curcumalight/curcuma/releases/latest/download/X-TOUCH-Compact-Reglage-pour-X-TOUCH-Editor.bin) dans l'appareil avec X-TOUCH Editor, le logiciel gratuit de Behringer (voir le mode d'emploi).
+**Préparation du X-TOUCH COMPACT** (à faire une seule fois) :
+1. Télécharge [le fichier de réglage](https://github.com/curcumalight/curcuma/releases/latest/download/X-TOUCH-Compact-Reglage-pour-X-TOUCH-Editor.bin) (.bin), branche le X-TOUCH en USB et ferme Curcuma.
+2. Dans *X-TOUCH Editor* (logiciel gratuit de Behringer) : *Presets on computer → Load*, et choisis ce fichier.
+3. Puis *To hardware → Dump A*.
+4. Ferme l'éditeur.
 
-[Mode d'emploi (PDF)](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-Guide.pdf) ·
 [Conditions d'utilisation](https://curcumalight.github.io/curcuma/conditions.html) ·
 [Toutes les versions](https://github.com/curcumalight/curcuma/releases)
 
 **Applications non signées.** Au premier lancement :
-- **Windows** affiche « Windows a protégé votre ordinateur ». Clique sur *Informations complémentaires*, puis sur *Exécuter quand même*.
-- **Mac** : ouvre le .dmg et glisse Curcuma dans *Applications* (ne la lance pas depuis le .dmg). Ouvre l'app *Terminal* (le plus simple : ⌘ + Espace, tape *Terminal*, Entrée ; ou Applications → Utilitaires), colle cette ligne puis Entrée :
+**Windows** :
+1. Clique sur *Informations complémentaires*.
+2. Puis sur *Exécuter quand même*.
 
-  ```
-  xattr -cr /Applications/Curcuma.app
-  ```
+**Mac** :
+1. Glisse Curcuma dans *Applications*.
+2. Ouvre le *Terminal* (⌘ + Espace, tape « Terminal »), colle cette ligne, puis Entrée :
 
-  Lance ensuite Curcuma. Sur macOS 14 et avant, le clic droit sur l'app puis *Ouvrir* marche aussi. Autre voie : essaie d'ouvrir l'app, puis *Réglages Système → Confidentialité et sécurité*, en bas *Ouvrir quand même* (le bouton n'apparaît qu'après cet essai). Sans cela, macOS récent (Sequoia, Tahoe) propose seulement de mettre l'application à la corbeille.
+   ```
+   xattr -cr /Applications/Curcuma.app
+   ```
+
+3. Lance Curcuma. Si macOS bloque encore : *Réglages Système → Confidentialité et sécurité → Ouvrir quand même*.
 
 ## Contact
 
