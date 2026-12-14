@@ -19,9 +19,9 @@ Curcuma est livré prémappé : tu branches ton contrôleur et il est prêt à j
 
 | Système | Fichier |
 |---|---|
-| Windows 10 / 11 (64 bits) | [Curcuma-Windows.exe](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-Windows.exe), portable, rien à installer |
-| Mac Apple (M1, M2…), expérimental | [Curcuma-Mac-Apple.dmg](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-Mac-Apple.dmg) |
-| Mac Intel, expérimental | [Curcuma-Mac-Intel.dmg](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-Mac-Intel.dmg) |
+| Windows 10 / 11 (64 bits) | [Curcuma-0.6.1-Windows.exe](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.1-Windows.exe), portable, rien à installer |
+| Mac Apple (M1, M2…), expérimental | [Curcuma-0.6.1-Mac-Apple.dmg](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.1-Mac-Apple.dmg) |
+| Mac Intel, expérimental | [Curcuma-0.6.1-Mac-Intel.dmg](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.1-Mac-Intel.dmg) |
 
 **X-TOUCH COMPACT** : charge une fois [X-TOUCH-Compact-Reglage-pour-X-TOUCH-Editor.bin](https://github.com/curcumalight/curcuma/releases/latest/download/X-TOUCH-Compact-Reglage-pour-X-TOUCH-Editor.bin) dans l'appareil avec X-TOUCH Editor, le logiciel gratuit de Behringer (voir le mode d'emploi).
 
