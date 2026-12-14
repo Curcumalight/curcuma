@@ -44,7 +44,9 @@
   /* Composants */
   .hero_eos { display: block; width: 9rem; height: auto; margin: 1.25rem auto 0; opacity: .9; }
   .hero_brand { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+  .hero_pour { margin: 1rem 0 .25rem; }
   .hero_icon { width: 88px; height: 88px; }
+  .download_title { text-align: center; margin: 0 0 .9rem; }
   .download_list { display: grid; gap: .75rem; }
   .button { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 1.1rem;
     border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--text);
@@ -74,16 +76,55 @@
   .faq_item { margin-top: .9rem; }
   .faq_item h3 { font-size: 1rem; margin: 0; }
   .faq_item p { margin: .2rem 0 0; }
-  .lang_switch { display: flex; justify-content: flex-end; gap: .5rem; padding-top: 1rem; font-size: .9rem; }
+  .lang_switch { display: flex; justify-content: flex-start; gap: .5rem; padding-top: 1rem; font-size: .9rem; }
   .lang_btn { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .75rem; border: 1px solid var(--line);
     border-radius: 8px; background: var(--panel); color: var(--text); text-decoration: none; }
   .lang_btn:hover, .lang_btn[aria-current] { border-color: var(--amber); }
   .lang_btn[aria-current] { color: var(--amber); font-weight: 600; }
   .lang_flag { width: 24px; height: 16px; border-radius: 2px; flex: none; }
+  /* sous-fenêtres à déplier : la page reste courte */
+  .fold { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: .75rem; }
+  .fold.is-note { border-left: 3px solid var(--orange); }
+  .fold > summary { cursor: pointer; padding: .9rem 1.1rem; font-weight: 600; list-style: none; display: flex; align-items: center;
+    justify-content: space-between; gap: 1rem; }
+  .fold > summary::-webkit-details-marker { display: none; }
+  .fold > summary::after { content: ""; flex: none; width: .55rem; height: .55rem; border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; margin-top: -.2rem; }
+  .fold[open] > summary::after { transform: rotate(-135deg); margin-top: .2rem; }
+  .fold > summary:hover { color: var(--amber); }
+  .fold_body { padding: 0 1.1rem 1rem; font-size: .9rem; }
+  .fold_body > :first-child { margin-top: 0; }
+  .fold_body .faq_item + .faq_item { margin-top: .9rem; }
+  .fold_body .faq_item h3 { font-size: .95rem; margin: 0 0 .25rem; }
+  .fold_body .faq_item p { margin: 0; }
   .links_row { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; justify-content: center; }
   .footer_component { border-top: 1px solid var(--line); }
 
   @media (max-width: 30rem) { .heading-style-h1 { font-size: 2rem; } .button { flex-direction: column; align-items: flex-start; gap: .2rem; } }
+  /* boutons de téléchargement côte à côte : moins de hauteur */
+  .download_list { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .download_list .button { flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .3rem; padding: .8rem .4rem; }
+  .download_list .button_label { flex-direction: column; gap: .35rem; }
+  .download_list .os_icon { width: 1.6rem; height: 1.6rem; }
+  .download_list .button_meta { font-size: .72rem; line-height: 1.25; }
+  /* en-tête compact : tout tient sur peu de hauteur */
+  .padding-section-medium { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+  .hero_icon { width: 56px; height: 56px; }
+  .hero_brand .heading-style-h1 { font-size: 2.1rem; }
+  .hero_brand { margin-bottom: .6rem; }
+  .hero_tagline { margin: 0 0 .9rem; }
+  .hero_row { display: flex; align-items: center; justify-content: center; gap: 1.1rem; }
+  .hero_row .hero_eos { width: 5.5rem; margin: 0; flex: none; }
+  .hero_for { text-align: left; font-size: .9rem; line-height: 1.45; }
+  .hero_for .hero_pour { margin: 0; }
+  .hero_tagline b { white-space: nowrap; }
+  .eos_inline { height: 1.15em; width: auto; vertical-align: -.22em; margin: 0 .1em; }
+  /* en-tête en deux colonnes : logo et nom à gauche, accroche et contrôleurs à droite (empilés sur petit écran) */
+  .hero_grid { display: flex; align-items: center; justify-content: center; gap: 2rem; }
+  .hero_grid .hero_brand { flex: none; margin: 0; }
+  .hero_info, .hero_for { text-align: right; }
+  .hero_info .hero_tagline { margin: 0 0 .7rem; }
+  @media (max-width: 40rem) { .hero_grid { flex-direction: column; gap: .7rem; } .hero_info, .hero_for { text-align: center; } }
 </style>
 </head>
 <body>
@@ -95,14 +136,17 @@
 
     <section class="section_hero">
       <div class="padding-global padding-section-medium">
-        <div class="container-small text-align-center">
-          <div class="hero_brand margin-bottom margin-small">
+        <div class="container-small">
+          <div class="hero_grid">
+            <div class="hero_brand">
             <img class="hero_icon" src="icon.png" alt="">
             <h1 class="heading-style-h1"><span class="text-brand">Curcuma</span></h1>
           </div>
-          <p class="text-size-medium">Ton contrôleur MIDI devient une surface de commande pour <b>EOS ETC nomad</b>.</p>
-          <p class="text-color-muted">Novation Launch Control XL MK2<br>Behringer X-TOUCH COMPACT</p>
-          <img class="hero_eos" src="eos-logo.png" alt="ETC Eos" width="1795" height="489">
+            <div class="hero_info">
+              <p class="text-size-medium hero_tagline">Ton contrôleur MIDI devient une surface de commande pour <b><img class="eos_inline" src="eos-logo.png" alt="Eos" width="1795" height="489"> ETC nomad</b>.</p>
+              <div class="hero_for"><span class="text-color-muted">Contrôleurs supportés</span><br><span class="text-brand">Novation Launch Control XL MK2</span><br><span class="text-brand">Behringer X-TOUCH COMPACT</span><br><span class="text-color-muted">et plus à venir</span></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -110,6 +154,7 @@
     <section class="section_download">
       <div class="padding-global">
         <div class="container-small">
+          <h2 class="heading-style-h3 download_title">Télécharger</h2>
           <div class="download_list margin-bottom margin-medium">
             <!-- logos des systèmes : Apple vient de simple-icons (CC0), Windows est dessiné ici (quatre carrés) -->
             <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -125,71 +170,75 @@
               <span class="button_label"><svg class="os_icon" aria-hidden="true"><use href="#ic-apple"/></svg>Mac Intel</span><span class="button_meta">.dmg, expérimental</span></a>
           </div>
 
-          <div class="card is-note margin-bottom margin-medium text-size-small">
-            <b>Application non signée.</b> Au premier lancement :
-            <p class="note_os"><b>Windows</b> :</p>
-            <ol class="note_steps">
+          <details class="fold is-note" data-os="windows">
+            <summary><span class="button_label"><svg class="os_icon" aria-hidden="true"><use href="#ic-windows"/></svg>Premier lancement sur Windows</span></summary>
+            <div class="fold_body">
+              <p>L'application n'est pas signée : Windows affiche « Windows a protégé votre ordinateur ».</p>
+              <ol class="note_steps">
               <li>Clique sur <i>Informations complémentaires</i>.</li>
               <li>Puis sur <i>Exécuter quand même</i>.</li>
-            </ol>
-            <p class="note_os"><b>Mac</b> :</p>
-            <ol class="note_steps">
+              </ol>
+            </div>
+          </details>
+
+          <details class="fold is-note" data-os="mac">
+            <summary><span class="button_label"><svg class="os_icon" aria-hidden="true"><use href="#ic-apple"/></svg>Premier lancement sur Mac</span></summary>
+            <div class="fold_body">
+              <p>L'application n'est pas signée : macOS refuse de l'ouvrir au premier lancement.</p>
+              <ol class="note_steps">
               <li>Glisse Curcuma dans <i>Applications</i>.</li>
               <li>Ouvre le <i>Terminal</i> (⌘ + Espace, tape « Terminal »), colle cette ligne, puis Entrée :
                 <code class="note_cmd">xattr -cr /Applications/Curcuma.app</code></li>
               <li>Lance Curcuma. Si macOS bloque encore : <i>Réglages Système → Confidentialité et sécurité → Ouvrir quand même</i>.</li>
-            </ol>
-          </div>
-
-          <div class="card is-note margin-bottom margin-medium text-size-small">
-            <b>Préparation d'Eos</b> (Eos ou ETCnomad 3.3, une fois par show) :
-            <ol class="note_steps">
-              <li>Dans Eos : <i>Setup → System Settings → Show Control → OSC</i>.</li>
-              <li>Active <i>OSC RX</i> et <i>OSC TX</i>.</li>
-              <li>Règle <i>Mode OSC TCP</i> sur <i>Longueur Paquet (v1.0)</i>.</li>
-            </ol>
-          </div>
-
-          <div class="card is-note margin-bottom margin-medium text-size-small">
-            <b>Préparation du X-TOUCH COMPACT</b> (à faire une seule fois) :
-            <div class="shot" role="img" aria-label="X-TOUCH Editor : boutons Load (Presets on computer) et Dump A (To hardware) entourés">
-              <img src="x-touch-editor.png" alt="" width="693" height="475">
-              <span class="shot_mark" data-n="2" style="left:5.3%;top:54.3%;width:9.9%;height:17.1%"></span>
-              <span class="shot_mark" data-n="3" style="left:57%;top:54.3%;width:9.9%;height:17.1%"></span>
+              </ol>
             </div>
-            <ol class="note_steps">
+          </details>
+
+          <details class="fold is-note">
+            <summary>Préparer le X-TOUCH COMPACT (une seule fois)</summary>
+            <div class="fold_body">
+              <div class="shot" role="img" aria-label="X-TOUCH Editor : boutons Load (Presets on computer) et Dump A (To hardware) entourés">
+                <img src="x-touch-editor.png" alt="" width="693" height="475" loading="lazy">
+                <span class="shot_mark" data-n="2" style="left:5.3%;top:54.3%;width:9.9%;height:17.1%"></span>
+                <span class="shot_mark" data-n="3" style="left:57%;top:54.3%;width:9.9%;height:17.1%"></span>
+              </div>
+              <ol class="note_steps">
               <li>Télécharge <a href="https://github.com/curcumalight/curcuma/releases/latest/download/X-TOUCH-Compact-Reglage-pour-X-TOUCH-Editor.bin">le fichier de réglage</a> (.bin), branche le X-TOUCH en USB et ferme Curcuma.</li>
               <li>Dans <i>X-TOUCH Editor</i> (logiciel gratuit de Behringer) : <i>Presets on computer → Load</i>, et choisis ce fichier.</li>
               <li>Puis <i>To hardware → Dump A</i>.</li>
               <li>Ferme l'éditeur.</li>
-            </ol>
-            <p class="note_os"><b>Launch Control XL MK2</b> : rien à préparer.</p>
-          </div>
+              </ol>
+              <p class="note_os"><b>Launch Control XL MK2</b> : rien à préparer.</p>
+            </div>
+          </details>
 
-          <div class="card margin-bottom margin-medium">
-            <h2 class="heading-style-h3">Ce que fait Curcuma</h2>
-            <ul class="features_list">
+          <details class="fold">
+            <summary>Ce que fait Curcuma</summary>
+            <div class="fold_body">
+              <ul class="features_list">
               <li><b>Prémappé</b> : tu branches ton contrôleur et il est prêt à jouer. Pour changer un contrôle, un clic sur le schéma suffit.</li>
               <li><b>Pages de faders synchronisées</b> avec Eos, faders motorisés compris.</li>
               <li><b>Mode Encoder</b> (X-TOUCH COMPACT) : un bouton de catégorie (Intensity, Focus, Color, Shutter, Image, Form) change la catégorie affichée par Eos, et les 4 premiers encodeurs règlent ses paramètres.</li>
               <li><b>Gestes de pupitre</b> : Go et Stop, Bump, Stop et Load par fader, Level Wheel et Rate Wheel.</li>
               <li><b>Profils</b> à enregistrer et à échanger d'un spectacle à l'autre.</li>
-            </ul>
-          </div>
+              </ul>
+            </div>
+          </details>
 
-          <div class="card margin-bottom margin-medium">
-            <h2 class="heading-style-h3">Questions fréquentes</h2>
-            <div class="faq_item"><h3>Comment utiliser un X-Touch avec Eos ou ETCnomad ?</h3>
-              <p>Curcuma est fait pour le Behringer X-TOUCH COMPACT (xtouch). Prépare Eos et le contrôleur une fois, comme ci-dessus, puis lance Curcuma : un tuto vérifie les connexions.</p></div>
-            <div class="faq_item"><h3>Faut-il écrire des commandes OSC ?</h3>
-              <p>Non. Curcuma reçoit le MIDI du contrôleur et parle à Eos en OSC à ta place.</p></div>
-            <div class="faq_item"><h3>Eos peut-il être sur un autre ordinateur ?</h3>
-              <p>Oui, sur le même réseau. L'adresse se règle dans <i>Options → Options avancées → Adresse IP d'Eos</i>.</p></div>
-          </div>
+          <details class="fold">
+            <summary>Questions fréquentes</summary>
+            <div class="fold_body">
+              <div class="faq_item"><h3>Quels contrôleurs sont supportés ?</h3><ul class="features_list"><li>Behringer X-TOUCH COMPACT</li><li>Novation Launch Control XL MK2</li></ul></div>
+              <div class="faq_item"><h3>Comment utiliser un X-Touch avec Eos ou ETCnomad ?</h3><p>Curcuma est fait pour le Behringer X-TOUCH COMPACT. Prépare le contrôleur une fois, comme ci-dessus, puis lance Curcuma : son tuto t'aide à régler Eos et vérifie les connexions.</p></div>
+              <div class="faq_item"><h3>Faut-il écrire des commandes OSC ?</h3><p>Non. Curcuma reçoit le MIDI du contrôleur et parle à Eos en OSC à ta place.</p></div>
+              <div class="faq_item"><h3>Eos peut-il être sur un autre ordinateur ?</h3><p>Oui, sur le même réseau. L'adresse se règle dans <i>Options → Options avancées → Adresse IP d'Eos</i>.</p></div>
+            </div>
+          </details>
 
           <div class="links_row margin-bottom margin-medium">
             <a href="conditions.html">Conditions d'utilisation</a>
             <a href="https://github.com/curcumalight/curcuma/releases">Toutes les versions</a>
+            <a href="https://ko-fi.com/curcumalight" target="_blank" rel="noopener">♥ Soutenir Curcuma</a>
             <a href="mailto:curcumalight@pm.me">Contact</a>
           </div>
         </div>
@@ -214,6 +263,8 @@
     var os = /win/i.test(p) ? "windows" : /mac/i.test(p) ? "mac" : "";
     if (!os) return;
     document.querySelectorAll('.button[data-os="' + os + '"]').forEach(function (b) { b.classList.add("is-primary"); });
+    // déplie d'office les consignes du système du visiteur
+    document.querySelectorAll('details[data-os="' + os + '"]').forEach(function (d) { d.open = true; });
   })();
 </script>
 </body>
