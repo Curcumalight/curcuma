@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curcuma – contrôleur MIDI pour EOS ETC nomad</title>
-<meta name="description" content="Curcuma relie ton contrôleur MIDI (Behringer X-Touch Compact, Launch Control XL MK2) à ETC Eos et ETCnomad par OSC. Windows, et Mac en version expérimentale.">
+<meta name="description" content="Curcuma relie ton contrôleur MIDI (Behringer X-Touch Compact, Launch Control XL MK2) à ETC Eos et ETCnomad par OSC. Windows et Mac.">
 <link rel="canonical" href="https://curcumalight.github.io/curcuma/">
 <link rel="alternate" hreflang="fr" href="https://curcumalight.github.io/curcuma/">
 <link rel="alternate" hreflang="en" href="https://curcumalight.github.io/curcuma/en.html">
@@ -47,6 +47,7 @@
   .hero_pour { margin: 1rem 0 .25rem; }
   .hero_icon { width: 88px; height: 88px; }
   .download_title { text-align: center; margin: 0 0 .9rem; }
+  .download_version { font-weight: 400; font-size: .9rem; color: var(--muted); margin-left: .5rem; }
   .download_list { display: grid; gap: .75rem; }
   .button { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 1.1rem;
     border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--text);
@@ -154,7 +155,7 @@
     <section class="section_download">
       <div class="padding-global">
         <div class="container-small">
-          <h2 class="heading-style-h3 download_title">Télécharger</h2>
+          <h2 class="heading-style-h3 download_title">Télécharger <span class="download_version">Version 0.6.2</span></h2>
           <div class="download_list margin-bottom margin-medium">
             <!-- logos des systèmes : Apple vient de simple-icons (CC0), Windows est dessiné ici (quatre carrés) -->
             <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -165,9 +166,9 @@
             <a class="button" data-os="windows" href="https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.2-Windows.exe">
               <span class="button_label"><svg class="os_icon" aria-hidden="true"><use href="#ic-windows"/></svg>Windows 10 / 11</span><span class="button_meta">.exe portable, rien à installer</span></a>
             <a class="button" data-os="mac" href="https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.2-Mac-Apple.dmg">
-              <span class="button_label"><svg class="os_icon" aria-hidden="true"><use href="#ic-apple"/></svg>Mac Apple (M1, M2…)</span><span class="button_meta">.dmg, expérimental</span></a>
+              <span class="button_label"><svg class="os_icon" aria-hidden="true"><use href="#ic-apple"/></svg>Mac Apple (M1, M2…)</span><span class="button_meta">.dmg</span></a>
             <a class="button" data-os="mac" href="https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.2-Mac-Intel.dmg">
-              <span class="button_label"><svg class="os_icon" aria-hidden="true"><use href="#ic-apple"/></svg>Mac Intel</span><span class="button_meta">.dmg, expérimental</span></a>
+              <span class="button_label"><svg class="os_icon" aria-hidden="true"><use href="#ic-apple"/></svg>Mac Intel</span><span class="button_meta">.dmg</span></a>
           </div>
 
           <details class="fold is-note" data-os="windows">

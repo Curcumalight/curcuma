@@ -20,8 +20,8 @@ Curcuma est livré prémappé : tu branches ton contrôleur et il est prêt à j
 | Système | Fichier |
 |---|---|
 | Windows 10 / 11 (64 bits) | [Curcuma-0.6.2-Windows.exe](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.2-Windows.exe), portable, rien à installer |
-| Mac Apple (M1, M2…), expérimental | [Curcuma-0.6.2-Mac-Apple.dmg](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.2-Mac-Apple.dmg) |
-| Mac Intel, expérimental | [Curcuma-0.6.2-Mac-Intel.dmg](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.2-Mac-Intel.dmg) |
+| Mac Apple (M1, M2…) | [Curcuma-0.6.2-Mac-Apple.dmg](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.2-Mac-Apple.dmg) |
+| Mac Intel | [Curcuma-0.6.2-Mac-Intel.dmg](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.2-Mac-Intel.dmg) |
 
 **Préparation du X-TOUCH COMPACT** (à faire une seule fois) :
 1. Télécharge [le fichier de réglage](https://github.com/curcumalight/curcuma/releases/latest/download/X-TOUCH-Compact-Reglage-pour-X-TOUCH-Editor.bin) (.bin), branche le X-TOUCH en USB et ferme Curcuma.
