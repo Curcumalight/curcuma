@@ -13,15 +13,15 @@ Curcuma est livré prémappé : tu branches ton contrôleur et il est prêt à j
 
 - **Pages de faders synchronisées** avec Eos, faders motorisés compris.
 - **Gestes de pupitre** : Go et Stop, Bump, Stop et Load par fader, Level Wheel et Rate Wheel.
-- **Profils** à enregistrer, à charger et à échanger d'un spectacle à l'autre.
+- **Profils** à enregistrer et à retrouver d'un spectacle à l'autre.
 
 ## Télécharger
 
 | Système | Fichier |
 |---|---|
-| Windows 10 / 11 (64 bits) | [Curcuma-0.6.2-Windows.exe](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.2-Windows.exe), portable, rien à installer |
-| Mac Apple (M1, M2…) | [Curcuma-0.6.2-Mac-Apple.dmg](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.2-Mac-Apple.dmg) |
-| Mac Intel | [Curcuma-0.6.2-Mac-Intel.dmg](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.2-Mac-Intel.dmg) |
+| Windows 10 / 11 (64 bits) | [Curcuma-0.6.3-Windows.exe](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.3-Windows.exe), portable, rien à installer |
+| Mac Apple (M1, M2…) | [Curcuma-0.6.3-Mac-Apple.dmg](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.3-Mac-Apple.dmg) |
+| Mac Intel | [Curcuma-0.6.3-Mac-Intel.dmg](https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.3-Mac-Intel.dmg) |
 
 **Préparation du X-TOUCH COMPACT** (à faire une seule fois) :
 1. Télécharge [le fichier de réglage](https://github.com/curcumalight/curcuma/releases/latest/download/X-TOUCH-Compact-Reglage-pour-X-TOUCH-Editor.bin) (.bin), branche le X-TOUCH en USB et ferme Curcuma.

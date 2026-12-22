@@ -68,6 +68,12 @@
     border-radius: 8px; color: var(--amber); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: .85rem; overflow-x: auto; user-select: all; }
   /* capture rognée : la barre de titre de la fenêtre (40 px en haut) est cachée, on garde les onglets et les boutons */
+  .apercu { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-start; margin: 0 0 1.5rem; }
+  .apercu figure { margin: 0; }
+  .apercu .ap_xt { flex: 1042 1 300px; }
+  .apercu .ap_lc { flex: 808 1 240px; }
+  .apercu img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(255,255,255,.12); }
+  .apercu figcaption { margin-top: .35rem; font-size: .8rem; text-align: center; opacity: .75; }
   .shot { position: relative; aspect-ratio: 693 / 175; overflow: hidden; margin-top: .75rem; border-radius: 8px; }
   .shot img { display: block; width: 100%; height: auto; margin-top: -5.772%; }
   .shot_mark { position: absolute; border: 2px solid #fff; border-radius: 6px; box-shadow: 0 0 0 2px var(--bg); }
@@ -152,10 +158,21 @@
       </div>
     </section>
 
+    <section class="section_apercu">
+      <div class="padding-global">
+        <div class="container-small">
+          <div class="apercu">
+            <figure class="ap_xt"><img src="curcuma-xtouch.png" alt="Interface de Curcuma affichant le schéma du Behringer X-TOUCH COMPACT : encodeurs, boutons et faders avec leurs fonctions Eos" width="1042" height="672" loading="lazy"><figcaption>Behringer X-TOUCH COMPACT</figcaption></figure>
+            <figure class="ap_lc"><img src="curcuma-launchcontrol.png" alt="Interface de Curcuma affichant le schéma du Novation Launch Control XL MK2 : potentiomètres, faders et boutons avec leurs fonctions Eos" width="808" height="656" loading="lazy"><figcaption>Novation Launch Control XL MK2</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section_download">
       <div class="padding-global">
         <div class="container-small">
-          <h2 class="heading-style-h3 download_title">Télécharger <span class="download_version">Version 0.6.2</span></h2>
+          <h2 class="heading-style-h3 download_title">Télécharger <span class="download_version">Version 0.6.3</span></h2>
           <div class="download_list margin-bottom margin-medium">
             <!-- logos des systèmes : Apple vient de simple-icons (CC0), Windows est dessiné ici (quatre carrés) -->
             <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -163,11 +180,11 @@
               <symbol id="ic-apple" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
             </svg>
             <!-- liens stables : toujours la dernière version publiée dans le dépôt public -->
-            <a class="button" data-os="windows" href="https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.2-Windows.exe">
+            <a class="button" data-os="windows" href="https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.3-Windows.exe">
               <span class="button_label"><svg class="os_icon" aria-hidden="true"><use href="#ic-windows"/></svg>Windows 10 / 11</span><span class="button_meta">.exe portable, rien à installer</span></a>
-            <a class="button" data-os="mac" href="https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.2-Mac-Apple.dmg">
+            <a class="button" data-os="mac" href="https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.3-Mac-Apple.dmg">
               <span class="button_label"><svg class="os_icon" aria-hidden="true"><use href="#ic-apple"/></svg>Mac Apple (M1, M2…)</span><span class="button_meta">.dmg</span></a>
-            <a class="button" data-os="mac" href="https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.2-Mac-Intel.dmg">
+            <a class="button" data-os="mac" href="https://github.com/curcumalight/curcuma/releases/latest/download/Curcuma-0.6.3-Mac-Intel.dmg">
               <span class="button_label"><svg class="os_icon" aria-hidden="true"><use href="#ic-apple"/></svg>Mac Intel</span><span class="button_meta">.dmg</span></a>
           </div>
 
@@ -213,6 +230,15 @@
             </div>
           </details>
 
+          <!-- rempli par diffusion/preparer-pages.mjs avec diffusion/nouveautes/<version>.md -->
+          <details class="fold">
+            <summary>Nouveautés de la version 0.6.3</summary>
+            <div class="fold_body">
+<div class="faq_item"><h3>Nouveautés</h3><ul class="features_list"><li><b>X-TOUCH COMPACT</b> : les faders agissent dès le premier mouvement.</li><li><b>Pan, Zoom… sur un potentiomètre ou un fader</b> : la course suit toute seule les limites du projecteur sélectionné.</li><li><b>Mode Encoder</b> : le clic de chaque encodeur se règle comme un bouton, avec en plus Fine et Home.</li><li><b>Launch Control XL MK2</b> : nouveau réglage de base.</li><li><b>À l'écran</b> : un liseré doré montre le bouton ou le potentiomètre que tu actionnes.</li><li><b>Fermeture</b> : Curcuma peut demander confirmation (Options avancées).</li></ul></div>
+<div class="faq_item"><h3>Corrections</h3><ul class="features_list"><li>Les encodeurs du Mode Encoder ne restent plus sans effet après un changement de sélection.</li><li>Un flash ne reste plus allumé si le contrôleur se débranche ou si Curcuma se ferme.</li><li>Tes réglages résistent à une coupure de courant.</li></ul></div>
+            </div>
+          </details>
+
           <details class="fold">
             <summary>Ce que fait Curcuma</summary>
             <div class="fold_body">
@@ -221,7 +247,7 @@
               <li><b>Pages de faders synchronisées</b> avec Eos, faders motorisés compris.</li>
               <li><b>Mode Encoder</b> (X-TOUCH COMPACT) : un bouton de catégorie (Intensity, Focus, Color, Shutter, Image, Form) change la catégorie affichée par Eos, et les 4 premiers encodeurs règlent ses paramètres.</li>
               <li><b>Gestes de pupitre</b> : Go et Stop, Bump, Stop et Load par fader, Level Wheel et Rate Wheel.</li>
-              <li><b>Profils</b> à enregistrer et à échanger d'un spectacle à l'autre.</li>
+              <li><b>Profils</b> à enregistrer et à retrouver d'un spectacle à l'autre.</li>
               </ul>
             </div>
           </details>
